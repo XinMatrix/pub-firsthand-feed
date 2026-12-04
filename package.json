@@ -1,0 +1,8 @@
+{
+  "name": "firsthand-feed",
+  "version": "0.1.0",
+  "description": "A local reading page for public tech rankings and firsthand accounts.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.cjs" }
+}

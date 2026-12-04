@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="来自公开讨论的 AI、硅谷和创业个人自述。">
+<title>Firsthand Feed · 一线自述</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172522;
+    --muted: #4d625b;
+    --paper: #f2f6f4;
+    --line: #d4dfda;
+    --green: #144d39;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.65; }
+  button, input, select { font: inherit; }
+  button, select, summary { cursor: pointer; }
+  a { color: var(--green); }
+  :focus-visible { outline: 3px solid #337c54; outline-offset: 3px; }
+  .shell { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+  .masthead { background: #102a23; color: #f1f8f2; border-bottom: 5px solid #b9e4a7; }
+  .masthead .shell { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-block: 42px 34px; }
+  h1 { margin: 0; font-size: clamp(2.9rem, 6vw, 5rem); line-height: 1.08; letter-spacing: .04em; font-weight: 800; }
+  .subtitle { margin: 14px 0 0; font-size: clamp(1rem, 2vw, 1.18rem); color: #d9e9e0; }
+  .snapshot { margin: 0 0 2px; padding: 8px 12px; border: 1px solid #547568; border-radius: 6px; color: #e2f2e8; white-space: nowrap; font-size: .875rem; }
+  main { padding-block: 28px 34px; }
+  .controls { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .tab-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab { border: 1px solid #bcccbe; border-radius: 6px; background: white; color: var(--ink); padding: 7px 13px; min-height: 42px; }
+  .tab:hover { border-color: var(--green); }
+  .tab[aria-pressed="true"] { color: #fff; background: var(--green); border-color: var(--green); }
+  .tab span { margin-left: .38em; font-size: .875em; opacity: .83; }
+  .filters { display: grid; grid-template-columns: minmax(230px, 1fr) auto auto auto; align-items: end; gap: 12px; margin-top: 15px; }
+  .field { display: grid; gap: 4px; color: var(--muted); font-size: .875rem; }
+  .field input, .field select { border: 1px solid #bcccbe; background: #fff; color: var(--ink); border-radius: 6px; font-size: 1rem; height: 44px; padding: 0 10px; width: 100%; }
+  .field select { appearance: none; min-width: 119px; padding-right: 33px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%234d625b' stroke-linecap='round' stroke-width='1.5'/%3E%3C/svg%3E"); background-position: right 10px center; background-repeat: no-repeat; }
+  .results-line { margin: 14px 0 12px; font-size: .875rem; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 9px; padding: 20px; overflow-wrap: anywhere; }
+  .card[data-topic="ai"] { --accent: #347652; --tag-bg: #e5f4e8; --tag-text: #1c5a3b; }
+  .card[data-topic="valley"] { --accent: #686497; --tag-bg: #eeecfa; --tag-text: #4b447c; }
+  .card[data-topic="startup"] { --accent: #a96635; --tag-bg: #fceede; --tag-text: #79451f; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+  .tag { background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; padding: 2px 8px; font-size: .875rem; font-weight: 650; }
+  .community, .meta { color: var(--muted); font-size: .875rem; }
+  h2 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.45; }
+  .card h3 { margin: 10px 0 2px; font-size: 1.38rem; line-height: 1.4; }
+  summary { width: fit-content; min-height: 24px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 8px 0 16px; }
+  .meta strong { font-weight: 650; color: var(--ink); }
+  .metric { font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .metric strong { color: var(--ink); }
+  .card-links { display: flex; gap: 8px 18px; flex-wrap: wrap; border-top: 1px solid #e5ece8; padding-top: 12px; font-size: .875rem; }
+  .card-links a { text-underline-offset: 3px; }
+  .empty { grid-column: 1 / -1; margin: 0; padding: 30px; background: #fff; border: 1px dashed #bcccbe; border-radius: 8px; }
+  .notes { margin: 23px 0 0; color: var(--muted); font-size: .875rem; }
+  .notes p { max-width: 76ch; margin: 7px 0 0; }
+  [hidden] { display: none !important; }
+  .page-index { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: -5px 0 22px; padding-block: 8px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .page-index a { font-weight: 650; text-underline-offset: 4px; }
+  .workbench-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-left: auto; }
+  .workbench-actions .tab, .dialog-actions .tab { min-height: 36px; padding: 4px 10px; }
+  .workbench { max-width: min(700px, calc(100% - 24px)); width: 100%; max-height: 90dvh; overflow: auto; border: 1px solid var(--line); border-radius: 10px; padding: 22px; color: var(--ink); }
+  .workbench::backdrop { background: #102a23a0; }
+  .dialog-fields { display: grid; gap: 10px; }
+  .dialog-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dialog-fields textarea { width: 100%; resize: vertical; border: 1px solid #bcccbe; border-radius: 6px; color: var(--ink); padding: 8px; font: inherit; }
+  .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .dialog-actions .primary { color: white; background: var(--green); border-color: var(--green); }
+  .dialog-note { font-size: .875rem; color: var(--muted); margin: 6px 0 12px; }
+  .dialog-status { color: var(--green); font-size: .875rem; margin: 9px 0 0; }
+  .draft { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  #hot, #voices { scroll-margin-top: 64px; }
+  #voices { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .hot-head { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 15px; }
+  .hot-head h2 { margin: 0; }
+  .hot-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hot-actions .tab { min-height: 38px; }
+  .hot-head p, .hot-note { margin: 4px 0 0; color: var(--muted); font-size: .875rem; }
+  .hot-boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
+  .hot-board { overflow-wrap: anywhere; padding: 16px; border: 1px solid var(--line); background: #fff; border-radius: 9px; }
+  .hot-board h3 { margin: 0; font-size: 1.14rem; }
+  .hot-board-top { display: flex; align-items: start; justify-content: space-between; gap: 7px; }
+  .hot-board-top a { flex: none; color: var(--green); font-size: .875rem; text-underline-offset: 3px; }
+  .hot-meta { display: block; font-size: .875rem; color: var(--muted); }
+  .hot-status { margin: 7px 0 6px; min-height: 1.65em; color: var(--muted); font-size: .875rem; }
+  .hot-list { list-style: none; padding: 0; margin: 0; }
+  .hot-item { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 8px; padding: 11px 0; border-top: 1px solid #e2eae6; }
+  .hot-rank { color: var(--green); font: 700 .9rem/1.75 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .hot-title { line-height: 1.48; color: var(--ink); text-decoration: none; font-weight: 650; }
+  .hot-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hot-original { margin: 4px 0 0; color: var(--muted); font-size: .82rem; }
+  .hot-original summary { min-height: 0; }
+  .hot-original p { margin: 4px 0 0; }
+  .hot-note { margin-top: 15px; }
+  .voice-section { margin-top: 16px; }
+  .voice-section h4 { margin: 0 0 3px; color: var(--tag-text); font-size: .9rem; }
+  .voice-section p { margin: 4px 0 9px; }
+  .voice-context { border-left: 2px solid var(--accent); padding-left: 11px; }
+  .discussion-note { color: var(--muted); font-size: .875rem; }
+  .original { margin: 10px 0 0; }
+  .original summary { color: var(--green); font-size: .9rem; }
+  .original blockquote { margin: 8px 0; padding: 10px 12px; background: #f0f5f2; border-left: 2px solid #93b9a5; white-space: pre-wrap; }
+  .replies { list-style: none; padding: 0; margin: 7px 0 16px; }
+  .replies li { border-left: 2px solid #b8d0c2; background: #f4f8f5; margin-bottom: 8px; padding: 8px 12px; }
+  .replies li p { margin-bottom: 0; }
+  .reply-role { color: var(--muted); margin-left: 7px; font-size: .875rem; }
+  @media (max-width: 960px) { .hot-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } .search-field { grid-column: 1 / -1; } .field select { min-width: 0; padding-left: 7px; } }
+  @media (max-width: 550px) {
+    .shell { width: calc(100% - 32px); }
+    .masthead .shell { grid-template-columns: 1fr; gap: 13px; padding-block: 25px 22px; }
+    .snapshot { justify-self: start; }
+    main { padding-top: 18px; }
+    .hot-boards { grid-template-columns: 1fr; }
+    .tab { padding-inline: 9px; }
+    .card { padding: 16px; }
+    .workbench-actions { margin-left: 0; }
+    .dialog-columns { grid-template-columns: 1fr; }
+    .workbench { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell">
+    <div><h1 lang="en">Firsthand Feed</h1><p class="subtitle">一线自述 · AI 实操、硅谷生活与创业里的亲历、反馈和感受</p></div>
+    <p class="snapshot">首轮采样 · <time datetime="2026-12-04">2026.12.04</time></p>
+  </div>
+</header>
+<main class="shell">
+  <nav class="page-index" aria-label="本页目录">
+    <a href="#hot">平台热榜</a>
+    <a href="#voices">个人自述</a>
+    <div class="workbench-actions">
+      <button class="tab" id="ai-configure" type="button" aria-haspopup="dialog">AI 设置</button>
+      <button class="tab" id="ai-organize" type="button" aria-haspopup="dialog">整理一条</button>
+    </div>
+  </nav>
+  <section id="hot" aria-labelledby="hot-heading">
+    <div class="hot-head">
+      <div><h2 id="hot-heading">平台热榜</h2><p>中文读科技、创业、产品发布和 AI 研究，点开可核对英文原题和出处。</p></div>
+      <div class="hot-actions">
+        <select class="tab" id="hot-region" aria-label="热榜来源范围"><option value="all">全部平台</option><option value="cn">国内平台</option><option value="intl">海外平台</option></select>
+        <button type="button" class="tab" id="refresh-hot">刷新榜单</button>
+      </div>
+    </div>
+    <div id="hot-boards" class="hot-boards"></div>
+    <p class="hot-note" id="hot-note"></p>
+  </section>
+  <section id="voices" aria-labelledby="voices-heading">
+  <h2 id="voices-heading">个人自述</h2>
+  <section class="controls" aria-label="筛选自述">
+    <div class="tab-row" id="topics" role="group" aria-label="主题"></div>
+    <div class="filters">
+      <label class="field search-field">搜索 <input id="search" type="search" placeholder="关键词、用户、平台" autocomplete="off"></label>
+      <label class="field">来源范围 <select id="region"><option value="all">全部</option><option value="cn">国内平台</option><option value="intl">海外平台</option></select></label>
+      <label class="field">平台 <select id="platform"><option value="all">全部平台</option></select></label>
+      <label class="field">排序 <select id="sort"><option value="curated">选读顺序</option><option value="newest">发布时间</option><option value="score">可见点赞／积分</option></select></label>
+    </div>
+  </section>
+  <p class="results-line" id="result" role="status"></p>
+  <section class="cards" id="cards" aria-label="个人自述"></section>
+  <noscript><p>启用浏览器的 JavaScript 后可查看自述和使用筛选。</p></noscript>
+  <details class="notes">
+    <summary>采样来源与标注</summary>
+    <p>首轮素材来自国内外免登录、免费可读的公开网页及公开搜索索引。账号名和发言时间随原来源记录。只显示相对时间时保留原样。抖音样本链接指向评论所在的视频。</p>
+    <p>正文包含发言缘由、中文译文或完整转述，以及当时的回应。同帖旁支单独标注。点赞、投票和积分沿用各平台的公开快照。看不到数值时标为「未显示」。</p>
+  </details>
+  </section>
+</main>
+<dialog class="workbench" id="ai-settings" aria-labelledby="ai-settings-title">
+  <h2 id="ai-settings-title">AI 设置</h2>
+  <p class="dialog-note">公开榜单可以直接看。配置密钥后可翻译新英文标题，以及整理你粘贴的发言。密钥只留在当前页面的内存里，刷新页面后需要重新填写。</p>
+  <form id="ai-settings-form" autocomplete="off">
+    <div class="dialog-fields">
+      <label class="field">服务商<select id="ai-provider"><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option></select></label>
+      <label class="field">模型<input id="ai-model" maxlength="120" placeholder="gpt-4.1-mini" spellcheck="false"></label>
+      <label class="field">API 密钥<input id="ai-key" maxlength="512" type="password" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <p class="dialog-status" id="ai-settings-status" role="status"></p>
+    <div class="dialog-actions">
+      <button class="tab primary" id="save-settings" type="submit">应用到当前页</button>
+      <button class="tab" id="clear-settings" type="button">清除密钥</button>
+      <button class="tab" id="close-settings" type="button">关闭</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="workbench" id="organize-entry" aria-labelledby="organize-title">
+  <h2 id="organize-title">整理一条自述</h2>
+  <p class="dialog-note">复制一位发言人的原文和相关回复。AI 会把正文整理成中文草稿，发言人、出处、发布时间和计数沿用你填的信息。</p>
+  <form id="organize-form">
+    <div class="dialog-fields">
+      <div class="dialog-columns">
+        <label class="field">来源链接<input id="entry-url" type="url" maxlength="1200" required placeholder="https://…"></label>
+        <label class="field">发言用户<input id="entry-author" maxlength="100" required></label>
+        <label class="field">平台<input id="entry-platform" maxlength="80" required></label>
+        <label class="field">主题<select id="entry-topic"><option value="ai">AI</option><option value="valley">硅谷</option><option value="startup">创业</option><option value="other">其他</option></select></label>
+        <label class="field">来源范围<select id="entry-region"><option value="intl">海外平台</option><option value="cn">国内平台</option></select></label>
+        <label class="field">发布时间<input id="entry-date" type="date"></label>
+        <label class="field">计数口径<select id="entry-metric"><option>点赞</option><option>投票</option><option>积分</option><option>感谢</option></select></label>
+        <label class="field">计数<input id="entry-score" type="number" min="-2147483648" max="2147483647" step="1" placeholder="未显示时留空"></label>
+      </div>
+      <label class="field">发言原文<textarea id="entry-raw" rows="6" maxlength="6400" required></textarea></label>
+      <label class="field">相关回复（可选）<textarea id="entry-replies" rows="3" maxlength="3200"></textarea></label>
+    </div>
+    <p class="dialog-status" id="organize-status" role="status"></p>
+    <div class="dialog-actions"><button class="tab primary" id="generate-entry" type="submit">生成中文草稿</button><button class="tab" id="close-organize" type="button">关闭</button></div>
+  </form>
+  <form id="entry-draft" class="draft" hidden>
+    <div class="dialog-fields">
+      <label class="field">标题<input id="draft-title" maxlength="140" required></label>
+      <label class="field">发言缘由<textarea id="draft-context" rows="2" maxlength="600"></textarea></label>
+      <label class="field">中文正文<textarea id="draft-body" rows="7" maxlength="15000" required></textarea></label>
+      <label class="field">回复（每行一个人，格式为「用户｜内容」）<textarea id="draft-replies" rows="4" maxlength="7500"></textarea></label>
+    </div>
+    <div class="dialog-actions"><button class="tab primary" type="submit">保存到个人自述</button></div>
+  </form>
+</dialog>
+<template id="card-template">
+  <article class="card">
+    <div class="card-top"><span class="tag"></span><span class="community"></span></div>
+    <h3></h3>
+    <div class="meta"><strong class="author"></strong><span>发布 <time></time></span><span class="metric"><span></span> <strong></strong></span></div>
+    <section class="voice-section voice-context"><h4>发言缘由</h4><p></p></section>
+    <section class="voice-section voice-body"><h4></h4><div></div></section>
+    <section class="voice-section"><h4>当时的回应</h4><p class="discussion-note"></p><ul class="replies"></ul></section>
+    <div class="card-links"><a class="voice-source" target="_blank" rel="noopener noreferrer">查看来源</a><a class="original-thread" target="_blank" rel="noopener noreferrer">查看上下文原帖</a></div>
+    <details class="original"><summary></summary><blockquote></blockquote></details>
+  </article>
+</template>
+<script id="records" type="application/json">
+[
+  {
+    "id":"rust-review", "topic":"ai", "region":"intl", "platform":"Hacker News", "community":"Ask HN",
+    "title":"代码看着能跑，他还是没合并",
+    "excerpt":"Claude 帮他找出了 Python 库里的问题。改 Rust 的范围一大，他就没把握验证，即使看着能跑，也没合并。",
+    "quote":"I didn't merge to code to master even when it seemingly worked", "lang":"en",
+    "author":"tryauuum", "relativeDate":"8 个月前（来源显示）", "metric":"积分", "score":null,
+    "url":"https://news.ycombinator.com/item?id=47392554"
+  },
+  {
+    "id":"sudoku-launch", "topic":"startup", "region":"cn", "platform":"V2EX", "community":"分享创造",
+    "title":"想做给海外用户，第一单却来自国内",
+    "excerpt":"他用 Codex 做了一个无广告数独 App。上线后下载很快降到每天十几个，且大多来自国内。第一位愿意付费的用户直接选了买断。",
+    "quote":"而且是中国区用户，直接选择了买断。那一刻其实挺有感觉的。", "lang":"zh-CN",
+    "author":"wangziwei94", "date":"2026-03-19", "metric":"点赞", "score":null,
+    "url":"https://v2ex.com/t/1199589"
+  },
+  {
+    "id":"leaving-sf", "topic":"valley", "region":"intl", "platform":"Hacker News", "community":"Ask HN",
+    "title":"在湾区做 B2B，要不要先搬走？",
+    "excerpt":"他喜欢做手上的 B2B 产品，但没有收入，又在付湾区的生活成本。朋友陆续搬走后，他越来越常想，自己还需不需要留在那里。",
+    "quote":"Most of my friends have moved away, and honestly the vibe in SF is kind of meh these days unlike 2016-2020 days.", "lang":"en",
+    "author":"babyent", "date":"2024-05-20", "metric":"积分", "score":39,
+    "url":"https://news.ycombinator.com/item?id=40417208"
+  },
+  {
+    "id":"agents-in-chat", "topic":"ai", "region":"cn", "platform":"抖音", "community":"视频评论",
+    "title":"三个 AI 放进同一个群，最后得手动关掉",
+    "excerpt":"他让 OpenClaw、Claude Code 和 Hermes 同处一个群。一个刚提需求，另一个就动手改，消息刷得太快，最后他关掉了自动回复。",
+    "quote":"而且一个提了需求另一个马上就改，拦都拦不住，吓得我我必须紧急关闭自动回复才行", "lang":"zh-CN",
+    "author":"拜托了小郭", "relativeDate":"4 个月前（搜索索引显示）", "metric":"点赞", "score":3,
+    "url":"https://www.douyin.com/video/7532073722832882990"
+  },
+  {
+    "id":"zero-customers", "topic":"startup", "region":"intl", "platform":"Reddit", "community":"r/startups",
+    "title":"做了一年，上线两个月还没人付钱",
+    "excerpt":"他试过冷邮件、私信、找业内的人聊，也改过定价、提供过试用。有人回一句「这挺酷」，然后就没下文。",
+    "quote":"people who do reply usually say “this is cool” but then nothing happens after that.", "lang":"en",
+    "author":"u/MarshM3llows", "date":"2026-02-13", "metric":"投票", "score":20,
+    "url":"https://www.reddit.com/r/startups/comments/1r3vmqb/i_will_not_promote_bootstrapped_for_a_year/"
+  },
+  {
+    "id":"east-bay-roommates", "topic":"valley", "region":"intl", "platform":"Reddit", "community":"r/ycombinator",
+    "title":"刚到湾区，他在东湾和十个人合租",
+    "excerpt":"他回忆十年前初到湾区时，在东湾与十人合住。去 BART 车站得走二十分钟，再坐半小时车进城。",
+    "quote":"I had 10 roommates in a college house in east bay when I moved to the Bay Area.", "lang":"en",
+    "author":"u/Standard_Let_6152", "date":"2025-12-06", "metric":"投票", "score":1,
+    "url":"https://www.reddit.com/r/ycombinator/comments/1pfnn1m/comment/nslil2t/"
+  },
+  {
+    "id":"team-velocity", "topic":"ai", "region":"intl", "platform":"Reddit", "community":"r/ClaudeAI",
+    "title":"代码生成快了，团队交付速度没起来",
+    "excerpt":"团队用 Claude Code 做主要助手超过半年，能更快生成完整功能。按发帖者的观察，时间转移到了读懂改动和审查，整体速度也没提上去。",
+    "quote":"Claude Code (and other AI assistants) shifted the bottleneck from writing code to understanding and reviewing it:", "lang":"en",
+    "author":"u/NoBat8863", "date":"2025-11-09", "metric":"投票", "score":438,
+    "url":"https://www.reddit.com/r/ClaudeAI/comments/1osv7is/using_claude_code_heavily_for_6_months_why_faster/"
+  },
+  {
+    "id":"name-badges", "topic":"valley", "region":"intl", "platform":"Hacker News", "community":"创业复盘",
+    "title":"去旧金山做社交 App，最后做成了胸牌打印",
+    "excerpt":"两人搬到湾区后做了一个线下社交 App。为了在活动上推它，他们顺手做了个胸牌打印工具。后来活动方不断来找他们印胸牌，他们才意识到谁在主动要哪一个产品。",
+    "quote":"Although our mobile app failed miserably, our little name badge printing system became insanely popular.", "lang":"en",
+    "author":"felixchan", "date":"2011-02-15", "metric":"积分", "score":488,
+    "url":"https://news.ycombinator.com/item?id=2222522"
+  },
+  {
+    "id":"first-sale-after-several-apps", "topic":"startup", "region":"intl", "platform":"Reddit", "community":"r/SaaS",
+    "title":"做了几个小产品，第一次有人愿意付费",
+    "excerpt":"有的项目没做完，有的上线也没流量。他后来专注做一个小工具，用搜索和自然流量找用户。收到第一笔钱后，他回想自己之前把太多时间花在加功能上。",
+    "quote":"seeing someone actually willing to pay for something I built feels completely different from getting signups or positive feedback.", "lang":"en",
+    "author":"u/HeyDearLea", "date":"2026-11-05", "metric":"投票", "score":85,
+    "url":"https://www.reddit.com/r/SaaS/comments/1xobr3n/finally_got_my_first_paying_customer_took_way/"
+  },
+  {
+    "id":"prototype-vs-demo", "topic":"ai", "region":"cn", "platform":"V2EX", "community":"Claude · 回复 #9",
+    "title":"试过十几种项目，能用的还是演示小工具",
+    "excerpt":"他隔一段时间就重新试一次 AI 编程。自己回头数，试过十几种项目，最后能拿出来的主要是在公司展示过的小工具。",
+    "quote":"除了在公司里给老板表演用的小工具以外，AI 至今没给我做出来一个可用的产品。", "lang":"zh-CN",
+    "author":"xingchenxf", "date":"2025-10-12", "metric":"感谢", "score":3,
+    "url":"https://v2ex.com/t/1164626#r_9"
+  },
+  {
+    "id":"usage-limit", "topic":"ai", "region":"intl", "platform":"Reddit", "community":"r/claudeskills",
+    "title":"产品快做完了，五小时额度二十分钟就见底",
+    "excerpt":"做酒店业产品的小团队在用 Claude Code 赶首版。他们自称有时二十分钟就用完五小时额度，还没弄清用量是耗在上下文、代码还是工作流程上。",
+    "quote":"We can burn through the 5-hour usage limit in about 20 minutes.", "lang":"en",
+    "author":"u/phylloxteam", "date":"2026-09-08", "metric":"投票", "score":21,
+    "url":"https://www.reddit.com/r/claudeskills/comments/1war72l/claude_code_usage_is_killing_our_mvp/"
+  },
+  {
+    "id":"seven-months", "topic":"startup", "region":"intl", "platform":"Reddit", "community":"r/buildinpublic",
+    "title":"全职做了七个月，才有人付第一笔钱",
+    "excerpt":"刷到别人一个月做出营收的帖子，他也会觉得好像只有自己没成。他说，自己全职做产品、推广、补知识，七个月才等到第一位付费用户。",
+    "quote":"That’s 7 months of actually working full time trying my best to build, market, and learn everything.", "lang":"en",
+    "author":"u/davidheikka", "date":"2026-02-28", "metric":"投票", "score":55,
+    "url":"https://www.reddit.com/r/buildinpublic/comments/1rh4v62/it_took_me_7_months_to_get_my_first_paying/"
+  }
+]
+</script>
+<script id="discussions" type="application/json">
+{
+  "rust-review": {
+    "context": "svara 在 Ask HN 邀请把 AI 用进日常开发的人讲讲工具、项目和遇到的具体困难。tryauuum 回的是这条公开提问。",
+    "parent": "https://news.ycombinator.com/item?id=47388646",
+    "body": [
+      "他遇到过好用的时候。例如，Claude 帮他处理自己不熟悉的 Rust，也在他正在用的 Python 库里找出了一个 bug。小的 Rust 改动还可以，一次大的改动却没弄好。他自己没法验证，哪怕表面看着能工作，也没合进主分支。",
+      "他挺喜欢让 Claude 起个头。空白页容易让人发怵，先有个东西再动手改，心理上简单很多。他也会把 Claude 当拼写检查和代码检查工具，省得给一些项目专门配工具，日常用 Vim 搭配 Claude 就够他用。订阅由公司付费。他对自己花钱订 LLM，尤其是美国服务，有些犹豫。理想里想在家弄个自己的模型，但也坦承懒得折腾。"
+    ],
+    "note": "这条发言的独立页面未显示直接回复。以下是回应同一提问的人。",
+    "replies": [
+      {
+        "author": "viccis",
+        "role": "同帖发言",
+        "text": "他日常仍自己写生产代码，AI 用于审查和找 bug，但生成一次性的压测数据脚本就没问题。他更烦的是收到用 Claude 生成的几十页文档，问细节时却得不到回答。",
+        "url": "https://news.ycombinator.com/item?id=47392707"
+      }
+    ]
+  },
+  "sudoku-launch": {
+    "context": "wangziwei94 在 V2EX 的「分享创造」写自己的数独 App 从春节动手到第一次上架。发帖时，产品刚经历冷启动和第一笔内购。",
+    "body": [
+      "春节闲下来时，正赶上 Codex 免费开放，他想做一个能真正上线的 App。试过几款数独后，发现广告经常打断解题。他最初瞄准海外用户，打算做界面简洁、没有广告、靠订阅解锁关卡的版本。设计是自己更陌生的部分，他用 Google Stitch 出稿，借 AI 一起写提示词，再把设计导进 Figma，最后通过 Figma 的 MCP 读取设计并生成界面代码。他觉得还原度比预期好，开发大概花了七八天。",
+      "他在 2 月 22 日提交审核时，已经想象起海外用户增长和上榜。结果等了 16 天，到 3 月 10 日才通过。此前他习惯两天内出结果，这次等得煎熬。期间他修 bug、改标志，让网友通过 TestFlight 试用，再根据反馈调整。",
+      "上线初期每天有二十多次下载，很快降到十几次。他原本以为海外会是主要市场，实际大多数下载来自国内，第一位付费用户也是中国区用户，而且直接选了买断。这笔钱让他看到确实有人愿意付费，也让他考虑要不要转向国内。",
+      "他还在改体验和商店展示图。AI 生成的图没达到他想要的效果，朋友帮着改过以后好了一些。回头看，他觉得 AI 可以让设计和写代码快一些，做什么产品、谁会需要、怎么让别人知道，还是得自己想。他当时还没决定后续主要面向哪里。"
+    ],
+    "replies": [
+      {
+        "author": "terrysnake",
+        "role": "直接回复 · #4",
+        "text": "他一年前也做了一个数独 App，几乎没有下载。他怀疑和自己的 App 没在中国区上架有关，追问对方是否做过推广。"
+      },
+      {
+        "author": "wangziwei94",
+        "role": "发言人回应 · #5、#22",
+        "text": "他说目前还没做推广或 ASO，产品走简洁、本地题库的路线。次日又补充，当时已有三位付费用户，选的是 28 元买断。"
+      },
+      {
+        "author": "lswlray",
+        "role": "直接回复 · #21",
+        "text": "他质疑用第一笔付费判断产品能否成立，理由是还得看用户规模能否覆盖成本，以及利润能否支持投入。"
+      }
+    ]
+  },
+  "leaving-sf": {
+    "context": "babyent 当时在湾区独自做 B2B 产品，没有收入，也暂时没有融资计划。他在 Ask HN 向有迁居经历的人询问，短期搬走会不会更适合他。",
+    "body": [
+      "他在认真做一款 B2B 产品，会结合用户反馈和自己在行业里的经验打磨，希望交出一个能让自己满意的东西。虽然手上的钱还能撑两到五年，甚至更久，但住在湾区成本高，常常提醒他现在没有收入。他考虑暂时搬去华盛顿州或内华达州，把注意力放回产品。",
+      "疫情后他一直在问自己为什么还留在那里。自己没买房，也没在当地扎根，很多朋友搬走了，他也觉得旧金山的氛围跟 2016 至 2020 年不太一样。湾区曾经有不错的技术就业机会，可他现在想做自己的事，真有需要也相信能重新找工作。",
+      "他不确定业务要不要拿风投。就算将来要融，也想到手上有一定成绩、能谈到好条件的时候再去谈。他发帖是想听听亲身做过类似决定的人，搬走以后遇到了什么。"
+    ],
+    "replies": [
+      {
+        "author": "bcx",
+        "role": "直接回复",
+        "text": "同样在湾区做过自筹资金的 B2B 产品。他建议先想客户在哪里，早期能见面喝杯咖啡会有帮助。他也说过自己和另外三位创始人曾经靠不开车、在 Costco 买东西来压低生活开销。",
+        "url": "https://news.ycombinator.com/item?id=40418427"
+      },
+      {
+        "author": "babyent",
+        "role": "发言人回应",
+        "text": "他提到潜在客户可以分布在各地，这正是他开始考虑搬走的原因。要是后来想做更大的客户，才可能需要更多资金和人。"
+      }
+    ]
+  },
+  "agents-in-chat": {
+    "context": "抖音视频示范用 Claude Code 让不同角色一起做项目。拜托了小郭在视频下讲了自己把三种工具放进同一聊天群的经历。",
+    "body": [
+      "他把 OpenClaw、Claude Code 和 Hermes 放在同一群里。消息刷得飞快，消耗量也让他心疼。一个刚提出需求，另一个就接着改，他来不及拦，跑去紧急关了自动回复。即使在群里叫它们停止，也会先说自己会停，紧接着还想补上一句。他讲这件事时又好笑又生气。"
+    ],
+    "note": "这里只读到了公开搜索索引。索引展示了这条评论的文本，没读到它的下级回复。下面这条是同一视频下的另一位用户。",
+    "partial": true,
+    "replies": [
+      {
+        "author": "IPMAX",
+        "role": "同视频留言",
+        "text": "他觉得深度用过以后，像雇了一位能力很强、总是顺着你、用着用着却会忘掉前面事情的技术人员。"
+      }
+    ]
+  },
+  "zero-customers": {
+    "context": "一位独立创始人在 r/startups 求助。他给自己设了一个具体问题：接下来 30 天该做什么，才能找到第一位付费客户？",
+    "body": [
+      "我一个人做产品，自筹资金做了大约一年。上线两个月，付费客户还是零。软件能正常用，上手也简单。愿意回我的人通常就说一句「这挺酷」，然后没有下文。我试过冷邮件、私信、直接找业内的人聊，也改过介绍、价格，提供过试用。收到的回复还是很少，也没人转成付费。",
+      "我拿不准问题出在定位、找的人、定价，还是我接触他们的方式。我把精力都投进去做这个，现在已经开始怀疑自己。如果是你，接下来 30 天会做什么来拿下第一位付费客户？又会马上停掉什么？",
+      "我还特意把产品做得容易理解，简单到老年人不用找人帮忙也能用，因为我原以为难上手会让人不买。我觉得上手的难度不像是问题，这就让我更想不通为什么没人付钱。"
+    ],
+    "replies": [
+      {
+        "author": "Ecaglar",
+        "role": "直接回复",
+        "text": "他认为这类称赞可能只表示感兴趣，还没痛到愿意付钱。他会先停掉原来的广泛触达，找十个已经在论坛抱怨这个问题的人聊。",
+        "url": "https://www.reddit.com/r/startups/comments/1r3vmqb/comment/o577by0/"
+      },
+      {
+        "author": "MarshM3llows",
+        "role": "发言人回应",
+        "text": "他向 Ecaglar 道谢。这个回复里没有交代之后有没有照做或拿到第一位付费客户。"
+      }
+    ],
+    "translated": true
+  },
+  "east-bay-roommates": {
+    "context": "r/ycombinator 的楼主计划去旧金山待三个月，边做创业项目，边尝试靠黑客松和咨询工作赚一些钱。他问有没有人试过，以及这笔预算够不够。",
+    "parent": "https://www.reddit.com/r/ycombinator/comments/1pfnn1m/moving_to_sf_for_3_months_as_a_startup_founder/",
+    "body": [
+      "他认为可以试，但建议找 BART 沿线、室友多的住处。十年前刚搬到湾区时，他住在东湾一个十个人和他合租的房子里，每月租金 700 美元。走到车站要二十分钟，坐车进城再花半小时。后来找到一份好工作，才改变了当时的居住状况。他也认识一位住过 Tenderloin 步入式衣柜的朋友。基于这些经历，他认为 1.2 万美元能撑下来。"
+    ],
+    "replies": [
+      {
+        "author": "Intelligent_Boss_402",
+        "role": "原帖楼主追问",
+        "text": "方便说一下是哪一站吗？他也在考虑住 San Mateo。",
+        "url": "https://www.reddit.com/r/ycombinator/comments/1pfnn1m/comment/nslj3qq/"
+      },
+      {
+        "author": "Standard_Let_6152",
+        "role": "发言人补充",
+        "text": "他回答当时住在东湾的 Hayward，也建议看看 Colma。他认为 San Mateo 在 Palo Alto 和 San Jose 之间，位置合适，但当时超出自己的预算。他说不知道现在这些地方变了多少。",
+        "url": "https://www.reddit.com/r/ycombinator/comments/1pfnn1m/comment/nsljpk4/"
+      }
+    ],
+    "translated": true
+  },
+  "team-velocity": {
+    "context": "NoBat8863 在 r/ClaudeAI 分享一篇关于团队交付速度的复盘。说的是团队采用工具超过半年后的体会，帖子里还链接了自己的长文。",
+    "body": [
+      "过去半年多，团队主要用 Claude Code，同时也用 Cursor 和 Copilot。让 AI 一次生成完整功能确实让人印象深刻，但团队没有感觉到整体开发速度上升。发帖者把具体分析另写成了长文。",
+      "他的判断是，工作从写代码挪到了读懂和审查代码。按他的观察，Claude 几分钟能生成五百行可用代码，但提交者仍要对每行负责。提交者和同事都要重新理解这一批改动，改动越大，审查越吃力。他估计读懂自己没写的代码可能比自己写多花两到三倍时间。"
+    ],
+    "replies": [
+      {
+        "author": "Whiskey4Wisdom",
+        "role": "直接回复",
+        "text": "他同意瓶颈转移，自己却明显感觉更快。他用多个 Git worktree 同时处理互不依赖的任务，有时几天能做掉一整个迭代的活。他也追问团队引入 AI 后，任务估时是否还和以前一样。",
+        "url": "https://www.reddit.com/r/ClaudeAI/comments/1osv7is/comment/no07c7h/"
+      },
+      {
+        "author": "NoBat8863",
+        "role": "发言人回应",
+        "text": "他说总工期依然估不准。现在连单个任务也更难估，因为事前很难知道 Claude Code 能一遍做完、需要反复改，还是最后得人自己写。"
+      }
+    ],
+    "translated": true
+  },
+  "name-badges": {
+    "context": "2011 年，felixchan 在 Hacker News 回顾他到湾区做的第一门生意。这是做完、卖掉之后写的过程复盘。",
+    "body": [
+      "他从密苏里州搬到旧金山，想加入创业圈。认识了刚搬来不久的 Zac 后，两人决定搭伙。因为自己刚到城市也不认识其他人，他们就花了一周做了一个手机 App，让活动参与者能看到附近的人是谁，方便开口认识。上线后只有零星几个用户。",
+      "为了让活动主办方愿意帮忙推广，Zac 想了个现场打印胸牌的做法。他一开始觉得好笑，想象自己跑这么远来打印纸名牌该怎么跟家里说。两人还是花一天把它写出来，拿笔记本电脑接上标签打印机，找主办方答应让他们试一晚。参与者喜欢当场输入名字就拿到胸牌，他们也借机和到场的人聊天、请人试 App。",
+      "他们开始拖着装打印机和耗材的行李箱跑活动。一些主办方愿意给他们展位和露出的机会，他们也直接见到了数百个用户。过了一个月，两人发现大家并不需要原来的社交 App。反倒是主办方不断找他们打印胸牌，还主动把他们介绍给别人。每场活动要改一份代码，他们忙不过来，就开始收费，加了 Eventbrite 集成和定制功能。作者说，每场按规模和人工能赚 50 到 300 美元。",
+      "后来这门小生意能负担两人的生活，他们把工具卖给了一家小公司，用所得继续做下一家公司。作者把这段经历看作一次偶然的转向：起初只是为了推广临时做的工具，直到客户反复主动来找，才看出大家真正会用哪一样。他觉得小点子可以先试，社交 App 旁边的打印机也能带来意想不到的机会。卖掉工具后，两人回到移动产品方向，做了根据位置提供周边信息的 View，发帖时准备发测试版。"
+    ],
+    "replies": [
+      {
+        "author": "SwellJoe",
+        "role": "直接回复",
+        "text": "他觉得作者也许没有完全吸取两边的反馈：最初的 App 有人试却不想用，名牌服务反倒有人一直来要。他回忆，自己也曾经花了三年才意识到手头的软件可以做成公司。",
+        "url": "https://news.ycombinator.com/item?id=2222678"
+      },
+      {
+        "author": "alttab",
+        "role": "接着回应",
+        "text": "他指出，作者可能原本就没有打算一辈子替活动印胸牌。把赚到的钱用于继续做想做的事，也足以成为他自己的成功。"
+      }
+    ]
+  },
+  "first-sale-after-several-apps": {
+    "context": "HeyDearLea 在 r/SaaS 分享第一次收到付费的感受，并追问从第一位客户做到第十位的人，早期到底靠什么。",
+    "body": [
+      "我之前做过几个小 SaaS，大部分没做出什么结果。有的没做完，有的发布了也没什么流量。几个月前我决定先集中做一个产品，不再总追着新点子跑。我做了个简单工具，发布后开始试搜索优化和自然流量。",
+      "昨天终于来了第一位付费客户。钱不多，但有人愿意为我做的东西付钱，感受和收到注册或好评完全不同。现在想想，我之前可能把太多时间花在功能和改产品上，太少花在让别人看到它上。",
+      "对做过 SaaS 的人来说，你们花了多久才有第一位付费客户？从第一位到前十位，什么真的起了作用？我想知道搜索优化、Reddit、直接联系客户，还是别的方式差别最大。"
+    ],
+    "replies": [
+      {
+        "author": "Paiame",
+        "role": "直接回复",
+        "text": "他做第二家公司时，先拿幻灯片给潜在客户看。对方愿意试，团队才做出首版。客户用了一个月后很喜欢，他们再谈价格。整个过程大概一两个月。",
+        "url": "https://www.reddit.com/r/SaaS/comments/1xobr3n/comment/19s62s0exx1j9/"
+      },
+      {
+        "author": "mrgadgetvn",
+        "role": "直接回复",
+        "text": "他做手机 App 时大概一周拿到首位付费用户，客户主要从应用商店的搜索结果来。他过去做其他类型的网站时，SEO 有效，挂目录和主动联系反而很少带来结果。"
+      }
+    ],
+    "translated": true
+  },
+  "prototype-vs-demo": {
+    "context": "这条是 V2EX 一篇 Claude Code 实操帖的第 9 楼。楼主讲自己一天用掉 190 美元额度做全栈项目，代码交给 AI，自己写提示词并排查问题，还想看看软件能否达到生产可用。",
+    "parent": "https://v2ex.com/t/1164626",
+    "body": [
+      "别人隔一阵子向他推荐一次 AI 编程，他都会再上手试，想看看工具这次有没有变强。他的感受一次次落空，措辞也很直接。大模型流行以来他试过十几种项目。按他自己的标准，能拿出来的还是一些在公司给老板看的演示工具，他没做出愿意算作可用产品的东西。因此他开始怀疑，别人向他展示的 AI 编程成果，是否也和他展示过的小工具一样，只在演示时显得好用。"
+    ],
+    "replies": [
+      {
+        "author": "lameleg",
+        "role": "原帖作者直接回应 · #10",
+        "text": "他回说自己这次的感受变了，并强调模型选择很重要。他继续做了一上午后，觉得项目进度和界面都让他满意。"
+      },
+      {
+        "author": "xuelang",
+        "role": "同帖发言 · #15",
+        "text": "他报告了另一个结果：自己第一次做小程序，全程靠 AI，连后端和数据库备份都交给它。他认为做出来的益智小程序已经有不错的完成度。"
+      }
+    ]
+  },
+  "usage-limit": {
+    "context": "Phyllox 团队在 r/claudeskills 求助。他们在做酒店业的首个产品，担心工具用量拖住了一个快做完的功能。",
+    "body": [
+      "我们是 Phyllox，一个在做首版产品的酒店业小团队。一个功能快做完时，我们碰到个严重问题：五小时的使用额度大约二十分钟就能用掉。团队还在自筹资金，用的是两个 Pro 订阅，现阶段基本负担不了升到 Max。",
+      "我们重度使用 Claude Code，也分不清是用法低效、上下文太大，还是流程或代码本身让额度消耗得这么快。想请大家帮忙判断到底在什么地方消耗用量，有没有能省用量的工具、工作方法，或者应该检查代码库里的哪些部分。发帖后团队补了一句谢谢大家，下班后会消化这些回答。"
+    ],
+    "replies": [
+      {
+        "author": "InteractionCivil",
+        "role": "直接回复",
+        "text": "他觉得两个 Pro 这么快用完时，光调整流程很难撑住，除非多数活交给轻量模型，并且更细地控制上下文。",
+        "url": "https://www.reddit.com/r/claudeskills/comments/1war72l/comment/p8mtp29/"
+      },
+      {
+        "author": "phylloxteam",
+        "role": "发言人回应",
+        "text": "团队说这也和他们自己的判断一致。帖子里的这段来回没有给出最后用了什么办法。"
+      }
+    ],
+    "translated": true
+  },
+  "seven-months": {
+    "context": "davidheikka 在 r/buildinpublic 晒出收款截图，回顾自己拿到第一位客户之前的七个月。帖子也提到了他运营的 SaaS。",
+    "body": [
+      "我常看到社交平台上有人一个月赚到一万美元，或 AI 创业团队半年做到百万美元年化营收。这些故事让人振奋，也会让人觉得好像只有自己没成功。社交平台最容易让人看到的就是最极端的故事。",
+      "做创始人真的很难。我全职做产品、推广、学习，七个月才等到第一个付费客户。按我自己的说法，第一位客户出现后又过了十二个月，SaaS 的营收超过十万美元。这背后有很多工作，也赶上了好时机。",
+      "你在成功故事里看不到那些失败、怀疑和干过的活。我想跟还在做的人说，可以继续往下试。几个月后事情会变成什么样，很难提前知道。"
+    ],
+    "replies": [
+      {
+        "author": "Terrible_Balance_882",
+        "role": "直接回复",
+        "text": "他也还在创业早期，读完最有共鸣的是社交平台让漫长的进展看起来发生得很快，而尝试的那几个月通常没人看见。"
+      },
+      {
+        "author": "Minimum-Ad1683",
+        "role": "直接追问",
+        "text": "他问发言人在第 5 或第 6 个月有没有做过什么改变，后来才找到第一位客户。读取到的页面没有显示楼主回答这条追问。",
+        "url": "https://www.reddit.com/r/buildinpublic/comments/1rh4v62/comment/o8eir7i/"
+      }
+    ],
+    "translated": true
+  }
+}
+</script>
+<script>
+  const records = JSON.parse(document.querySelector('#records').textContent);
+  const discussions = JSON.parse(document.querySelector('#discussions').textContent);
+  const topics = new Map([['all', '全部'], ['ai', 'AI'], ['valley', '硅谷'], ['startup', '创业'], ['other', '其他']]);
+  const topicRow = document.querySelector('#topics');
+  const cards = document.querySelector('#cards');
+  const result = document.querySelector('#result');
+  const input = document.querySelector('#search');
+  const region = document.querySelector('#region');
+  const platform = document.querySelector('#platform');
+  const sort = document.querySelector('#sort');
+  const template = document.querySelector('#card-template');
+  let activeTopic = 'all';
+
+  for (const [key, label] of topics) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tab';
+    button.dataset.topic = key;
+    button.setAttribute('aria-pressed', String(key === activeTopic));
+    button.append(label);
+    const count = document.createElement('span');
+    button.append(count);
+    topicRow.append(button);
+  }
+
+  function updateFilters() {
+    for (const button of topicRow.children) {
+      const topic = button.dataset.topic;
+      button.querySelector('span').textContent = topic === 'all' ? records.length : records.filter(record => record.topic === topic).length;
+      button.setAttribute('aria-pressed', String(topic === activeTopic));
+    }
+    for (const name of new Set(records.map(record => record.platform))) {
+      if (![...platform.options].some(option => option.value === name)) platform.add(new Option(name, name));
+    }
+  }
+
+  function renderReply(reply) {
+    const item = document.createElement('li');
+    const name = document.createElement(reply.url ? 'a' : 'strong');
+    name.textContent = reply.author;
+    if (reply.url) {
+      name.href = reply.url;
+      name.target = '_blank';
+      name.rel = 'noopener noreferrer';
+    }
+    const role = document.createElement('span');
+    role.className = 'reply-role';
+    role.textContent = reply.role;
+    const summary = document.createElement('p');
+    summary.textContent = reply.text;
+    item.append(name, role, summary);
+    return item;
+  }
+
+  function createCard(record) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.dataset.topic = record.topic;
+    card.querySelector('.tag').textContent = topics.get(record.topic);
+    card.querySelector('.community').textContent = [record.platform, record.community].filter(Boolean).join(' · ');
+    card.querySelector('h3').textContent = record.title;
+    card.querySelector('.author').textContent = record.author;
+    const date = card.querySelector('time');
+    if (record.date) {
+      date.textContent = record.date;
+      date.dateTime = record.date;
+    } else {
+      date.replaceWith(document.createTextNode(record.relativeDate));
+    }
+    card.querySelector('.metric span').textContent = record.metric;
+    card.querySelector('.metric strong').textContent = record.score === null ? '未显示' : record.score.toLocaleString('zh-CN');
+
+    const discussion = discussions[record.id];
+    card.querySelector('.voice-context p').textContent = discussion.context;
+    card.querySelector('.voice-body h4').textContent = discussion.partial ? '索引可见的发言 · 转述' : discussion.translated || discussion.original ? '完整发言 · 中文译文或整理' : '完整发言 · 中文转述';
+    const body = card.querySelector('.voice-body div');
+    for (const text of discussion.body) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      body.append(paragraph);
+    }
+    const commentNote = card.querySelector('.discussion-note');
+    commentNote.textContent = discussion.note || '';
+    commentNote.hidden = !discussion.note;
+    card.querySelector('.replies').append(...discussion.replies.map(renderReply));
+
+    const link = card.querySelector('.voice-source');
+    link.href = record.url;
+    link.setAttribute('aria-label', `查看来源 · ${record.title}`);
+    const parentLink = card.querySelector('.original-thread');
+    parentLink.hidden = !discussion.parent || discussion.parent === record.url;
+    if (!parentLink.hidden) {
+      parentLink.href = discussion.parent;
+      parentLink.setAttribute('aria-label', `查看上下文原帖 · ${record.title}`);
+    }
+    const original = card.querySelector('.original');
+    original.querySelector('summary').textContent = discussion.original ? '展开可见原文全文' : '展开原话摘录';
+    const quote = original.querySelector('blockquote');
+    quote.textContent = [discussion.original || record.quote, discussion.sourceReplies ? `相关回复原文\n${discussion.sourceReplies}` : ''].filter(Boolean).join('\n\n');
+    quote.lang = record.lang;
+    quote.cite = record.url;
+    return card;
+  }
+
+  function render() {
+    const query = input.value.trim().toLocaleLowerCase();
+    const visible = records.filter(record => {
+      const discussion = discussions[record.id];
+      const text = [topics.get(record.topic), record.title, record.excerpt, record.quote, record.author, record.platform, record.community,
+        discussion.context, ...discussion.body, discussion.original, discussion.sourceReplies,
+        ...discussion.replies.flatMap(reply => [reply.author, reply.text])].join(' ').toLocaleLowerCase();
+      return (activeTopic === 'all' || record.topic === activeTopic)
+        && (region.value === 'all' || record.region === region.value)
+        && (platform.value === 'all' || record.platform === platform.value)
+        && text.includes(query);
+    });
+    if (sort.value === 'newest') visible.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+    if (sort.value === 'score') visible.sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity));
+    result.textContent = `显示 ${visible.length} 条，共 ${records.length} 条`;
+    cards.replaceChildren(...visible.map(createCard));
+    if (visible.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = '没有匹配的自述。试试其他关键词或调整筛选。';
+      cards.append(empty);
+    }
+  }
+
+  topicRow.addEventListener('click', event => {
+    const button = event.target.closest('button[data-topic]');
+    if (!button) return;
+    activeTopic = button.dataset.topic;
+    for (const tab of topicRow.children) tab.setAttribute('aria-pressed', String(tab === button));
+    render();
+  });
+  input.addEventListener('input', render);
+  for (const select of [region, platform, sort]) select.addEventListener('change', render);
+  function addEntries(entries) {
+    for (const entry of entries.filter(item => item?.record?.id && item?.discussion).reverse()) {
+      records.unshift(entry.record);
+      discussions[entry.record.id] = entry.discussion;
+    }
+    updateFilters();
+    render();
+  }
+  document.addEventListener('DOMContentLoaded', () => addEntries(window.firsthandAI?.savedEntries() || []));
+  window.addEventListener('firsthand:entry', event => {
+    activeTopic = 'all';
+    input.value = '';
+    region.value = 'all';
+    platform.value = 'all';
+    sort.value = 'curated';
+    addEntries([event.detail]);
+  });
+  updateFilters();
+  render();
+</script>
+<script src="workbench.js" defer></script>
+<script src="rankings.js" defer></script>
+</body>
+</html>
